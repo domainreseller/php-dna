@@ -11,7 +11,7 @@
  *
  *   { id, call, args, responses[], requests[], output, ignore[] }
  *
- * Telemetry is switched off; the clock-dependent RemainingDays values are
+ * The clock-dependent RemainingDays values are
  * listed in `ignore` when php-dna derived them from the current date.
  */
 date_default_timezone_set('UTC');
@@ -54,7 +54,6 @@ foreach ($scenarios as $s) {
     file_put_contents("$state/log.json", '[]');
 
     $api = new DomainNameAPI_PHPLibrary(RESELLER, API_KEY, false);
-    $api->setErrorReportingEnabled(false);
     $api->setServiceUrl("http://127.0.0.1:$port/api/v1");
 
     $output   = call_user_func_array([$api, $s['call']], $s['args']);

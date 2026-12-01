@@ -46,32 +46,9 @@ $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
 $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey, true);
 ```
 
-### Foutrapportage (telemetrie)
+### Privacy
 
-Wanneer een API-aanroep mislukt, stuurt de bibliotheek een foutrapport naar de eigen fouttracker van DomainNameAPI (Sentry, op `sentry.atakdomain.com`). Een klein, willekeurig deel van de geslaagde aanroepen (4%, plus elke aanroep die langer dan 1 seconde duurt) wordt als prestatiegegeven verstuurd. Dit helpt DomainNameAPI problemen te vinden en op te lossen. Foutrapportage staat **standaard aan**.
-
-**Wat wordt verstuurd:**
-
-- foutcode en -melding
-- pad van het aangeroepen endpoint en HTTP-methode
-- duur van de aanroep
-- modulenaam, bibliotheekversie en PHP-versie
-- reseller-ID en domeinnaam
-- het publieke IP-adres van de server (opgevraagd via `api.ipify.org`)
-- het adres (URL) van de panelpagina die de aanroep veroorzaakte
-- de naam van het hostingaccount op de server
-- het API-verzoek en -antwoord, inclusief de contactgegevens van het domein; alleen inloggegevens worden gemaskeerd — EPP-/auth-codes, API-keys, wachtwoorden en tokens worden vervangen door `***`
-
-**Wat nooit wordt verstuurd:** EPP-/auth-codes, API-keys, wachtwoorden of tokens in leesbare vorm; functieargumenten in stacktraces.
-
-**Waarom en hoe lang:** de gegevens worden alleen gebruikt voor gebruiksmeting en het vroegtijdig opsporen van problemen, en worden 30 dagen bewaard op de eigen Sentry-server van DomainNameAPI, waarna ze automatisch worden verwijderd.
-
-**Uitschakelen:** roep `setErrorReportingEnabled(false)` aan nadat u de client hebt aangemaakt:
-
-```php
-$dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
-$dna->setErrorReportingEnabled(false);
-```
+De bibliotheek verstuurt geen telemetrie, foutrapporten of gebruiksgegevens. Ze communiceert alleen met de DomainNameAPI-API en doet geen andere uitgaande verzoeken (geen IP-opvraging).
 
 > 🔒 **Beveiliging:** TLS-certificaatverificatie staat aan. Op een server met een verouderde CA-bundle kan deze worden uitgeschakeld met `$dna->setSslVerification(false);` — niet aanbevolen; de CA-bundle bijwerken is de betere oplossing.
 

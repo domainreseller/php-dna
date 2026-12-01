@@ -46,32 +46,9 @@ $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
 $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey, true);
 ```
 
-### Error reporting (telemetry)
+### Privacy
 
-When an API call fails, the library sends an error report to DomainNameAPI's own error tracker (Sentry, at `sentry.atakdomain.com`). A small random share of successful calls (4%, plus every call slower than 1 second) is sent as a performance record. This helps DomainNameAPI find and fix problems. Error reporting is **on by default**.
-
-**What is sent:**
-
-- error code and message
-- called endpoint path and HTTP method
-- call duration
-- module name, library version and PHP version
-- reseller ID and domain name
-- the server's public IP address (looked up via `api.ipify.org`)
-- the address (URL) of the panel page that triggered the call
-- the hosting account name on the server
-- the API request and response, including the domain's contact details; only credentials are masked — EPP/auth codes, API keys, passwords and tokens are replaced with `***`
-
-**What is never sent:** EPP/auth codes, API keys, passwords or tokens in readable form; function call arguments in stack traces.
-
-**Why and how long:** the data is used only for usage measurement and early diagnosis of problems, and is kept for 30 days on DomainNameAPI's own Sentry server, after which it is deleted automatically.
-
-**How to turn it off:** call `setErrorReportingEnabled(false)` after constructing the client:
-
-```php
-$dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
-$dna->setErrorReportingEnabled(false);
-```
+The library sends no telemetry, error reports or usage data. It talks only to the DomainNameAPI API and makes no other outbound requests (no IP lookup).
 
 > 🔒 **Security:** TLS certificate verification is on. On a host with an outdated CA bundle it can be switched off with `$dna->setSslVerification(false);` — this is not recommended; updating the CA bundle is the better fix.
 

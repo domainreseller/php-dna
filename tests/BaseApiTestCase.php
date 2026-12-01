@@ -29,12 +29,6 @@ abstract class BaseApiTestCase extends TestCase
 
         self::$rest = new DomainNameAPI_PHPLibrary(getenv('DNA_RESELLER_ID'), getenv('DNA_API_KEY'));
 
-        // Tests deliberately probe the library with pathological inputs
-        // (testNoMethodEverThrows, edge cases). Letting those errors stream
-        // into the shared production Sentry project would pollute real
-        // signal with synthetic test noise.
-        self::$rest->setErrorReportingEnabled(false);
-
         self::$restDomain         = getenv('DNA_DOMAIN');
         self::$restDomainContacts = getenv('DNA_DOMAIN_CONTACTS');
     }
