@@ -46,32 +46,9 @@ $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
 $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey, true);
 ```
 
-### Rapports d'erreurs (télémétrie)
+### Confidentialité
 
-Lorsqu'un appel API échoue, la bibliothèque envoie un rapport d'erreur au système de suivi des erreurs de DomainNameAPI (Sentry, à l'adresse `sentry.atakdomain.com`). Une petite part aléatoire des appels réussis (4 %, plus chaque appel de plus d'une seconde) est envoyée comme enregistrement de performance. Cela aide DomainNameAPI à trouver et corriger les problèmes. Les rapports d'erreurs sont **activés par défaut**.
-
-**Ce qui est envoyé :**
-
-- le code et le message d'erreur
-- le chemin du point de terminaison appelé et la méthode HTTP
-- la durée de l'appel
-- le nom du module, la version de la bibliothèque et la version de PHP
-- l'ID revendeur et le nom de domaine
-- l'adresse IP publique du serveur (obtenue via `api.ipify.org`)
-- l'adresse (URL) de la page du panneau ayant déclenché l'appel
-- le nom du compte d'hébergement sur le serveur
-- la requête et la réponse API, y compris les coordonnées de contact du domaine ; seuls les identifiants sont masqués — les codes EPP/auth, clés API, mots de passe et jetons sont remplacés par `***`
-
-**Ce qui n'est jamais envoyé :** les codes EPP/auth, clés API, mots de passe ou jetons sous forme lisible ; les arguments des appels de fonction dans les traces de pile (stack traces).
-
-**Pourquoi et combien de temps :** les données servent uniquement à mesurer l'utilisation et à diagnostiquer les problèmes au plus tôt ; elles sont conservées 30 jours sur le serveur Sentry propre à DomainNameAPI, puis supprimées automatiquement.
-
-**Comment le désactiver :** appelez `setErrorReportingEnabled(false)` après avoir créé le client :
-
-```php
-$dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
-$dna->setErrorReportingEnabled(false);
-```
+La bibliothèque n'envoie aucune télémétrie, aucun rapport d'erreur ni aucune donnée d'utilisation. Elle communique uniquement avec l'API DomainNameAPI et n'effectue aucune autre requête sortante (pas de recherche d'IP).
 
 > 🔒 **Sécurité :** la vérification des certificats TLS est activée. Sur un serveur dont le bundle CA est obsolète, elle peut être désactivée avec `$dna->setSslVerification(false);` — déconseillé ; mettre à jour le bundle CA est la meilleure solution.
 

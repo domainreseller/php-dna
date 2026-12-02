@@ -9,9 +9,9 @@ values. When this document and php-dna disagree, php-dna wins.
 
 | What | Where |
 |---|---|
-| Behaviour | `php-dna/DomainNameApi/DNARest.php` (all methods), `SharedApiConfigAndUtilsTrait.php` (errors, telemetry, utilities), `DomainNameAPI_PHPLibrary.php` (facade) |
+| Behaviour | `php-dna/DomainNameApi/DNARest.php` (all methods), `SharedApiConfigAndUtilsTrait.php` (errors, utilities), `DomainNameAPI_PHPLibrary.php` (facade) |
 | Expected results | `php-dna/conformance/fixtures/*.json` (see `conformance/README.md`) |
-| Structure of an existing port | `nodejs-dna/` (`src/DNARest.js`, `rest-normalize.js`, `shared.js`, `telemetry.js`, `examples/`) |
+| Structure of an existing port | `nodejs-dna/` (`src/DNARest.js`, `rest-normalize.js`, `shared.js`, `examples/`) |
 | Gateway API | `https://api.domainresellerapi.com/swagger/v1/swagger.json` |
 | Usage examples to mirror | `php-dna/examples/*.php` |
 
@@ -62,8 +62,7 @@ Utilities (no network): `isTrTLD(domain)`, `validateContact(contact)`
 Diagnostics: `getRequestData()`, `getResponseData()`, `getResponseHeaders()`,
 `getParsedResponseData()`, `getLastFunction()`, `getServiceUrl()`, `setServiceUrl(url)`
 
-Settings: `setErrorReportingEnabled(bool)`, `setTelemetryMinimal(bool)`,
-`setSslVerification(bool)`
+Settings: `setSslVerification(bool)`
 
 ### Return values
 
@@ -148,25 +147,9 @@ Follow `DNARest::request()` exactly:
 
 ## Telemetry
 
-Port `SharedApiConfigAndUtilsTrait` telemetry (see also nodejs-dna
-`src/telemetry.js`):
-
-- On by default, `setErrorReportingEnabled(false)` turns it off,
-  `setTelemetryMinimal(true)` sends the minimal payload.
-- Errors are posted to Sentry's store endpoint in the background (fire and
-  forget, never blocks or throws into the caller). Messages matching
-  `DEFAULT_IGNORED_ERRORS` are not sent.
-- Mask credentials only (API key, reseller id in headers, passwords, auth
-  codes per `telemetryMask`). Everything else (URL, operation, domain,
-  contacts) is sent, as in php-dna.
-- Successful calls are sampled for performance (`PERFORMANCE_SAMPLE_RATE`,
-  slow calls over 1 s always).
-- The DSN is a single constant `DEFAULT_SENTRY_DSN`, **empty for now**: the
-  Sentry projects for the new languages are not created yet. With an empty
-  DSN telemetry is a no-op. Leave a one-line comment saying the DSN is filled
-  in when the Sentry project exists. Allow overriding the DSN by option.
-- Tag every event with `application` = `DomainNameAPI-<Lang>` and the library
-  version.
+None. Ports send no telemetry, error reports or usage data and make no
+outbound request other than to the DomainNameAPI API. Do not add an error
+tracker, an IP lookup or a DSN.
 
 ## Repository layout
 
@@ -179,8 +162,7 @@ Each port is its own git repository in `/Users/bunyaminakcay/Documents/Projeler/
   the language's case (`GetDetails`, `RegisterWithContactInfo-TR`, ...),
   placeholder credentials `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` /
   `your-api-key`, plus examples for the DNS zone and forwarding methods.
-- Unit tests for the HTTP layer, error mapping, telemetry masking and
-  utilities, and a conformance test that runs every fixture from
+- Unit tests for the HTTP layer, error mapping and utilities, and a conformance test that runs every fixture from
   `testdata/conformance/` (copied from php-dna, keep the file names).
 - `README.md` (English, complete) and translations `README-TR.md`,
   `README-DE.md`, `README-FR.md`, `README-IT.md`, `README-NL.md`,
@@ -189,7 +171,7 @@ Each port is its own git repository in `/Users/bunyaminakcay/Documents/Projeler/
   README: download from Releases, requirements, install, credentials
   (Reseller ID + API Key, panel login does not work), quick start, every
   method with an example and a sample return value, error handling, test
-  mode, telemetry and how to turn it off, license. The repository and
+  mode, privacy (no telemetry), license. The repository and
   release URLs are `https://github.com/domainreseller/<lang>-dna`.
 - `CHANGELOG.md` (Keep a Changelog, first entry `1.0.0`).
 - `LICENSE`: Apache-2.0, copied from php-dna.

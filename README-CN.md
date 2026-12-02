@@ -46,32 +46,9 @@ $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
 $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey, true);
 ```
 
-### 错误报告（遥测）
+### 隐私
 
-当 API 调用失败时，本库会向 DomainNameAPI 自己的错误跟踪系统（Sentry，地址 `sentry.atakdomain.com`）发送一份错误报告。成功调用中会随机抽取一小部分（4%，另外所有耗时超过 1 秒的调用）作为性能记录发送。这有助于 DomainNameAPI 发现并修复问题。错误报告**默认开启**。
-
-**发送的内容：**
-
-- 错误代码和消息
-- 所调用端点的路径和 HTTP 方法
-- 调用耗时
-- 模块名称、库版本和 PHP 版本
-- 经销商 ID（Reseller ID）和域名
-- 服务器的公网 IP 地址（通过 `api.ipify.org` 获取）
-- 触发该调用的面板页面地址（URL）
-- 服务器上的托管账户名
-- API 请求和响应，包括域名的联系人信息；仅凭据会被屏蔽——EPP/授权码、API 密钥、密码和令牌会被替换为 `***`
-
-**绝不发送的内容：** 可读形式的 EPP/授权码、API 密钥、密码或令牌；堆栈跟踪中的函数调用参数。
-
-**用途与保留期限：** 这些数据仅用于使用情况统计和问题的早期诊断，在 DomainNameAPI 自己的 Sentry 服务器上保存 30 天，之后自动删除。
-
-**如何关闭：** 在创建客户端之后调用 `setErrorReportingEnabled(false)`：
-
-```php
-$dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
-$dna->setErrorReportingEnabled(false);
-```
+本库不发送任何遥测、错误报告或使用数据。它只与 DomainNameAPI API 通信，不发出任何其他外部请求（包括 IP 查询）。
 
 > 🔒 **安全：** TLS 证书验证默认开启。在 CA 证书包过旧的服务器上，可以通过 `$dna->setSslVerification(false);` 关闭——不建议这样做；更新 CA 证书包才是更好的解决办法。
 

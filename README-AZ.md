@@ -46,32 +46,9 @@ $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
 $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey, true);
 ```
 
-### Xəta hesabatları (telemetriya)
+### Məxfilik
 
-API çağırışı uğursuz olduqda kitabxana DomainNameAPI-nin öz xəta izləmə sisteminə (Sentry, `sentry.atakdomain.com`) xəta hesabatı göndərir. Uğurlu çağırışların təsadüfi seçilmiş kiçik bir hissəsi (4%, üstəlik 1 saniyədən uzun çəkən hər çağırış) performans qeydi kimi göndərilir. Bu, DomainNameAPI-yə problemləri tapıb düzəltməyə kömək edir. Xəta hesabatları **standart olaraq aktivdir**.
-
-**Göndərilənlər:**
-
-- xəta kodu və mesajı
-- çağırılan endpoint yolu və HTTP metodu
-- çağırışın müddəti
-- modulun adı, kitabxananın versiyası və PHP versiyası
-- reseller ID və domen adı
-- serverin ictimai (public) IP ünvanı (`api.ipify.org` vasitəsilə müəyyən edilir)
-- çağırışı başladan panel səhifəsinin ünvanı (URL)
-- serverdəki hosting hesabının adı
-- API sorğusu və cavabı, domenin əlaqə məlumatları daxil olmaqla; yalnız giriş məlumatları maskalanır — EPP/auth kodları, API açarları, parollar və tokenlər `***` ilə əvəz olunur
-
-**Heç vaxt göndərilməyənlər:** oxunaqlı formada EPP/auth kodları, API açarları, parollar və ya tokenlər; stack trace-lərdəki funksiya çağırışı arqumentləri.
-
-**Niyə və nə qədər müddətə:** məlumatlar yalnız istifadənin ölçülməsi və problemlərin erkən diaqnostikası üçün istifadə olunur, DomainNameAPI-nin öz Sentry serverində 30 gün saxlanılır, sonra avtomatik olaraq silinir.
-
-**Necə söndürmək olar:** klienti yaratdıqdan sonra `setErrorReportingEnabled(false)` çağırın:
-
-```php
-$dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
-$dna->setErrorReportingEnabled(false);
-```
+Kitabxana telemetriya, xəta hesabatı və ya istifadə məlumatı göndərmir. Yalnız DomainNameAPI API ilə əlaqə saxlayır və başqa heç bir xarici sorğu (IP sorğusu daxil olmaqla) etmir.
 
 > 🔒 **Təhlükəsizlik:** TLS sertifikat yoxlaması aktivdir. CA paketi köhnə olan serverdə `$dna->setSslVerification(false);` ilə söndürülə bilər — tövsiyə edilmir; CA paketini yeniləmək daha düzgün həlldir.
 

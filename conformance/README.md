@@ -61,7 +61,7 @@ language's equivalent) and run its conformance test.
 ## How a port runs a fixture
 
 1. Build the client with reseller `00000000-0000-4000-8000-000000000001`,
-   key `conformance-api-key`, test mode off, telemetry off.
+   key `conformance-api-key`, test mode off.
 2. Replace the HTTP transport with a fake that returns `responses` in order
    and records each request. Running out of responses is a failure.
 3. Call the mapped method with `args`.

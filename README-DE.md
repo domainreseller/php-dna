@@ -46,32 +46,9 @@ $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
 $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey, true);
 ```
 
-### Fehlerberichte (Telemetrie)
+### Datenschutz
 
-Wenn ein API-Aufruf fehlschlägt, sendet die Bibliothek einen Fehlerbericht an den eigenen Fehler-Tracker von DomainNameAPI (Sentry, unter `sentry.atakdomain.com`). Ein kleiner, zufällig gewählter Anteil erfolgreicher Aufrufe (4 %, dazu jeder Aufruf, der länger als 1 Sekunde dauert) wird als Performance-Datensatz gesendet. Das hilft DomainNameAPI, Probleme zu finden und zu beheben. Fehlerberichte sind **standardmäßig aktiviert**.
-
-**Was gesendet wird:**
-
-- Fehlercode und -meldung
-- Pfad des aufgerufenen Endpunkts und HTTP-Methode
-- Dauer des Aufrufs
-- Modulname, Bibliotheksversion und PHP-Version
-- Reseller-ID und Domainname
-- die öffentliche IP-Adresse des Servers (ermittelt über `api.ipify.org`)
-- die Adresse (URL) der Panel-Seite, die den Aufruf ausgelöst hat
-- der Name des Hosting-Kontos auf dem Server
-- API-Anfrage und -Antwort, einschließlich der Kontaktdaten der Domain; nur Zugangsdaten werden maskiert – EPP-/Auth-Codes, API-Keys, Passwörter und Tokens werden durch `***` ersetzt
-
-**Was nie gesendet wird:** EPP-/Auth-Codes, API-Keys, Passwörter oder Tokens in lesbarer Form; Funktionsargumente in Stacktraces.
-
-**Wozu und wie lange:** Die Daten werden ausschließlich zur Nutzungsmessung und zur frühzeitigen Erkennung von Problemen verwendet und 30 Tage lang auf dem eigenen Sentry-Server von DomainNameAPI gespeichert; danach werden sie automatisch gelöscht.
-
-**So schalten Sie es ab:** rufen Sie nach dem Erstellen des Clients `setErrorReportingEnabled(false)` auf:
-
-```php
-$dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
-$dna->setErrorReportingEnabled(false);
-```
+Die Bibliothek sendet keine Telemetrie, Fehlerberichte oder Nutzungsdaten. Sie kommuniziert nur mit der DomainNameAPI-API und stellt keine weiteren ausgehenden Anfragen (auch keine IP-Abfrage).
 
 > 🔒 **Sicherheit:** Die TLS-Zertifikatsprüfung ist aktiviert. Auf einem Server mit veraltetem CA-Bundle kann sie mit `$dna->setSslVerification(false);` abgeschaltet werden — nicht empfohlen; besser ist es, das CA-Bundle zu aktualisieren.
 

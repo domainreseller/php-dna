@@ -46,32 +46,9 @@ $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
 $dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey, true);
 ```
 
-### Segnalazione errori (telemetria)
+### Privacy
 
-Quando una chiamata API fallisce, la libreria invia una segnalazione di errore al sistema di tracciamento errori di DomainNameAPI (Sentry, all'indirizzo `sentry.atakdomain.com`). Una piccola quota casuale delle chiamate riuscite (4%, più ogni chiamata che dura più di 1 secondo) viene inviata come record di prestazioni. Questo aiuta DomainNameAPI a trovare e correggere i problemi. La segnalazione errori è **attiva per impostazione predefinita**.
-
-**Cosa viene inviato:**
-
-- codice e messaggio di errore
-- percorso dell'endpoint chiamato e metodo HTTP
-- durata della chiamata
-- nome del modulo, versione della libreria e versione di PHP
-- ID rivenditore e nome di dominio
-- l'indirizzo IP pubblico del server (ricavato tramite `api.ipify.org`)
-- l'indirizzo (URL) della pagina del pannello che ha generato la chiamata
-- il nome dell'account di hosting sul server
-- la richiesta e la risposta API, inclusi i dati di contatto del dominio; vengono mascherate solo le credenziali — codici EPP/auth, chiavi API, password e token vengono sostituiti con `***`
-
-**Cosa non viene mai inviato:** codici EPP/auth, chiavi API, password o token in forma leggibile; argomenti delle chiamate di funzione negli stack trace.
-
-**Perché e per quanto tempo:** i dati vengono usati solo per misurare l'utilizzo e diagnosticare tempestivamente i problemi, e sono conservati per 30 giorni sul server Sentry di DomainNameAPI, dopodiché vengono eliminati automaticamente.
-
-**Come disattivarla:** chiama `setErrorReportingEnabled(false)` dopo aver creato il client:
-
-```php
-$dna = new \DomainNameApi\DomainNameAPI_PHPLibrary($resellerId, $apiKey);
-$dna->setErrorReportingEnabled(false);
-```
+La libreria non invia telemetria, segnalazioni di errore né dati di utilizzo. Comunica solo con l'API di DomainNameAPI e non effettua altre richieste in uscita (nessuna ricerca dell'IP).
 
 > 🔒 **Sicurezza:** la verifica dei certificati TLS è attiva. Su un server con un bundle CA obsoleto può essere disattivata con `$dna->setSslVerification(false);` — sconsigliato; aggiornare il bundle CA è la soluzione migliore.
 
