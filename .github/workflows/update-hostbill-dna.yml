@@ -29,7 +29,7 @@ jobs:
       - name: Copy updated library files
         run: |
           SRC="DomainNameApi"
-          EXTRA="DNARest.php SharedApiConfigAndUtilsTrait.php"
+          EXTRA="DNARest.php"
 
           copy_lib() {
             local dest_dir="$1" main_dest="$2"
@@ -37,8 +37,9 @@ jobs:
             for f in $EXTRA; do
               cp "$SRC/$f" "$dest_dir/$f"
             done
-            # SOAP was removed from the library; drop any stale copy.
-            rm -f "$dest_dir/DNASoap.php"
+            # SOAP was removed from the library, and the shared trait was folded
+            # into DNARest; drop any stale copies.
+            rm -f "$dest_dir/DNASoap.php" "$dest_dir/SharedApiConfigAndUtilsTrait.php"
           }
 
           copy_lib "hostbill-dna/includes/modules/Domain/domainnameapi/lib"           "hostbill-dna/includes/modules/Domain/domainnameapi/lib/dna.php"

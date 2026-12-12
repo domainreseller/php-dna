@@ -9,7 +9,7 @@ values. When this document and php-dna disagree, php-dna wins.
 
 | What | Where |
 |---|---|
-| Behaviour | `php-dna/DomainNameApi/DNARest.php` (all methods), `SharedApiConfigAndUtilsTrait.php` (errors, utilities), `DomainNameAPI_PHPLibrary.php` (facade) |
+| Behaviour | `php-dna/DomainNameApi/DNARest.php` (all methods, errors, utilities), `DomainNameAPI_PHPLibrary.php` (facade) |
 | Expected results | `php-dna/conformance/fixtures/*.json` (see `conformance/README.md`) |
 | Structure of an existing port | `nodejs-dna/` (`src/DNARest.js`, `rest-normalize.js`, `shared.js`, `examples/`) |
 | Gateway API | `https://api.domainresellerapi.com/swagger/v1/swagger.json` |
