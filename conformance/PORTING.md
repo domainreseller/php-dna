@@ -114,6 +114,13 @@ else is false (php-dna `FILTER_VALIDATE_BOOLEAN`, BUG-10284).
 - Zone pacing: requests to `domains/zones*` keep at least `ZONE_MIN_INTERVAL`
   seconds apart (see `paceZoneRequest`). The conformance runner may set the
   interval to zero.
+- IP whitelist and IPv6: the gateway accepts only whitelisted server IPs. When
+  it rejects a request (400/401/403, body mentions "whitelist") and the
+  message says the request "came from" an IPv6 address, send the same request
+  once more forced to IPv4. If that passes, keep using IPv4 for the rest of
+  the process; if IPv4 is rejected too or unreachable, return the first
+  (IPv6) error and stop retrying for the process. See `request()`,
+  `isIpv6WhitelistRejection()` and `sendCurl()`.
 - The transport must be injectable so tests can replace it. No real network
   in unit or conformance tests.
 - Prefer the standard library HTTP client. Keep runtime dependencies to zero
