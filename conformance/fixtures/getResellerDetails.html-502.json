@@ -24,8 +24,8 @@
         "result": "ERROR",
         "error": {
             "Code": "API_502",
-            "Message": "<html><body>502 Bad Gateway</body></html>",
-            "Details": "<html><body>502 Bad Gateway</body></html>"
+            "Message": "HTTP 502 - Bad Gateway",
+            "Details": "HTTP 502 - Bad Gateway"
         }
     },
     "ignore": []
