@@ -141,6 +141,9 @@ Follow `DNARest::request()` exactly:
   replaced by the details or a synthesised message; `validationErrors` are
   flattened into the details (`flattenValidationErrors`,
   `humanizeValidationMember`). Codes are formatted `API_<status>`.
+- An HTML or XML page as the error body (web server offline page, proxy error)
+  is never shown: message and details become `HTTP <status> - <reason>`, the
+  raw body stays available for logs only (see `isMarkup`).
 - Transport failures (timeout, DNS, TLS, reset) are errors, never empty
   success. A timeout reads
   `Could not reach the DomainNameAPI service: the connection timed out. (...)`;
