@@ -20,6 +20,8 @@ $abp   = fn ($status, $code, $message, $details = null, $validation = null) => [
 
 $notFound   = $abp(404, 'Dna.DomainService:Domain:10007', 'The domain name you requested could not be found. Please check and try again.', 'The domain could not be found. Please check and try again.');
 $internal   = $abp(500, 'Dna.DomainService:General:10001', 'An internal error has occurred. Please contact the system administrator.');
+$zoneMissing   = $abp(403, 'ZoneClient:10006', 'DNS zone not found.');
+$recordMissing = $abp(403, 'ZoneClient:10007', 'Record not found.');
 $validation = $abp(400, null, 'Validation failed. Please check the provided information.',
     'The following errors were detected during validation.',
     [['message' => "The DomainName field is required.", 'members' => ['$.domainName']]]);
@@ -223,15 +225,20 @@ $add('deleteResourceRecord.no-apply', 'deleteResourceRecord', ['example.com', 'e
 $add('deleteResourceRecord.error', 'deleteResourceRecord', ['example.com', 'www', '192.0.2.5', 'A'], [$internal]);
 $add('applyResourceRecords.ok', 'applyResourceRecords', ['example.com'], [$ok('')]);
 $add('applyResourceRecords.error', 'applyResourceRecords', ['example.com'], [$tooMany]);
-$add('setResourceRecordSet.ok', 'setResourceRecordSet', ['example.com', '@', 'MX', ['10 mx1.example.com', '20 mx2.example.com'], 3600, true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
-$add('setResourceRecordSet.new', 'setResourceRecordSet', ['example.com', 'api', 'A', ['192.0.2.7'], 120, true], [$ok($zones), $ok(''), $ok('')]);
+$add('setResourceRecordSet.ok', 'setResourceRecordSet', ['example.com', '@', 'MX', ['10 mx1.example.com', '20 mx2.example.com'], 3600, true], [$ok(''), $ok('')]);
+$add('setResourceRecordSet.new', 'setResourceRecordSet', ['example.com', 'api', 'A', ['192.0.2.7'], 120, true], [$recordMissing, $ok(''), $ok('')], 'PUT finds no set to replace, so POST creates it');
+$add('setResourceRecordSet.new-zone', 'setResourceRecordSet', ['example.com', '', 'A', ['192.0.2.7'], 3600, false], [$zoneMissing, $ok('')], 'PUT finds no zone, so POST creates it');
+$add('setResourceRecordSet.error', 'setResourceRecordSet', ['example.com', 'api', 'A', ['192.0.2.7']], [$internal], 'any other PUT error is returned, without a POST');
+$add('setResourceRecordSet.clear', 'setResourceRecordSet', ['example.com', '@', 'MX', [], 3600, false], [$ok($zones), $ok(''), $ok('')], 'an empty list removes every value');
 $add('setResourceRecordSet.unsupported', 'setResourceRecordSet', ['example.com', 'api', 'NS', ['ns1.example.net']], []);
-$add('deleteResourceRecordSet.ok', 'deleteResourceRecordSet', ['example.com', '@', 'MX', true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
+$add('deleteResourceRecordSet.ok', 'deleteResourceRecordSet', ['example.com', '@', 'MX', true], [$ok($zones), $ok(''), $ok(''), $ok('')], 'DELETE removes one value, so there is one call per value');
+$add('deleteResourceRecordSet.already-gone', 'deleteResourceRecordSet', ['example.com', '@', 'MX', false], [$ok($zones), $recordMissing, $ok('')], 'a value that is already gone does not stop the rest');
+$add('deleteResourceRecordSet.error', 'deleteResourceRecordSet', ['example.com', '@', 'MX', true], [$ok($zones), $ok(''), $internal]);
 $add('deleteResourceRecordSet.missing', 'deleteResourceRecordSet', ['example.com', 'nothing', 'A', true], [$ok($zones), $ok('')]);
-$add('deleteResourceRecordSet.known-value', 'deleteResourceRecordSet', ['example.com', 'gone', 'A', false, '192.0.2.99'], [$ok([]), $ok('')]);
+$add('deleteResourceRecordSet.known-value', 'deleteResourceRecordSet', ['example.com', '@', 'MX', false, '10 mx1.example.com.'], [$ok($zones), $ok(''), $ok('')], 'knownValue does not limit the delete to that value');
 $add('addResourceRecordValue.ok', 'addResourceRecordValue', ['example.com', '@', 'MX', '30 mx3.example.com', null, true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
 $add('addResourceRecordValue.duplicate', 'addResourceRecordValue', ['example.com', '@', 'MX', '10 MX1.example.com.', null, true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
-$add('addResourceRecordValue.new-set', 'addResourceRecordValue', ['example.com', 'new', 'A', '192.0.2.8', 300, false], [$ok($zones), $ok('')]);
+$add('addResourceRecordValue.new-set', 'addResourceRecordValue', ['example.com', 'new', 'A', '192.0.2.8', 300, false], [$ok($zones), $recordMissing, $ok('')]);
 $add('removeResourceRecordValue.ok', 'removeResourceRecordValue', ['example.com', '@', 'MX', '20 mx2.example.com.', true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
 $add('removeResourceRecordValue.last', 'removeResourceRecordValue', ['example.com', 'www', 'CNAME', 'example.com.', true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
 $add('removeResourceRecordValue.absent', 'removeResourceRecordValue', ['example.com', '@', 'A', '198.51.100.1', true], [$ok($zones), $ok(''), $ok('')]);
