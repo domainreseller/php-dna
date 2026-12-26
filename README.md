@@ -20,7 +20,7 @@
 
 ### Minimum Requirements
 
-- PHP7.4 or higher (Recommended 8.1)
+- PHP5.6 or higher (Recommended 8.1)
 - PHP JSON and cURL extensions must be active.
 
 ## 🔑 API Credentials — Reseller ID & API Key
@@ -309,6 +309,8 @@ Array
 <hr style="border: 4px solid #000; border-style: dashed;">
 
 #### TLD List
+
+`pricing.trustee` is the trustee fee per period. It is **not** included in the other prices. When `trusteerequired` is `true` (currently `.ru` and `.su`), register with `$useTrusteeContact = true`, the last parameter of `RegisterWithContactInfo` and `Transfer`; the fee is charged on top of the domain price.
 
 ```php
 $dna->GetTldList(100);

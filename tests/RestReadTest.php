@@ -187,7 +187,7 @@ class RestReadTest extends BaseApiTestCase
 
         // Shape the modules depend on.
         $expectedKeys = ['id', 'status', 'maxchar', 'maxperiod', 'minchar', 'minperiod',
-            'tld', 'pricing', 'currencies'];
+            'tld', 'pricing', 'currencies', 'trusteesupported', 'trusteerequired'];
         $this->assertEquals($expectedKeys, array_keys($result['data'][0]));
 
         $first = $result['data'][0];

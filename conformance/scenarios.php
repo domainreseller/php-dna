@@ -96,6 +96,11 @@ $tldBody = ['totalCount' => 698, 'items' => [
     $tld('aero', [[1, 44.99], [2, 94.91], [3, 144.83]], [[1, 49.92], [2, 99.84]], [[1, 44.99]]),
     $tld('com.tr', [[2, 30], [1, 15.5, 'TRY']], [[1, 15.5, 'TRY']], [[0, 0]], ['constraints' => ['maxLenght' => 50, 'minLength' => 2], 'status' => 'Passive']),
     ['name' => 'xyz', 'prices' => []],
+    ['name' => 'ru', 'minRegistrationPeriod' => 1, 'maxRegistrationPeriod' => 1, 'isSupportTrustee' => true, 'isTrusteeRequired' => true,
+     'prices' => [['priceGroup' => 'Reseller', 'register' => [['period' => 1, 'price' => 39.9, 'currency' => 'USD']],
+                   'trustee' => [['period' => 1, 'price' => 49.99, 'currency' => 'USD']]]]],
+    ['name' => 'fr', 'isSupportTrustee' => true, 'isTrusteeRequired' => false,
+     'prices' => [['priceGroup' => 'Reseller', 'register' => [['period' => 1, 'price' => 9.9, 'currency' => 'USD']], 'trustee' => []]]],
 ]];
 
 $bulkBody = ['operationMessage' => 'Command completed successfully', 'code' => '1000', 'reason' => null, 'success' => true, 'infos' => [
@@ -268,6 +273,7 @@ $add('saveContacts.validation', 'saveContacts', ['example.com', $contacts], [$ab
 // ---- transfers -----------------------------------------------------------------
 $add('transfer.ok', 'transfer', ['example.com', 'Ab1!xyZ9', 1], [$ok($opOk)]);
 $add('transfer.with-contacts', 'transfer', ['example.com', 'Ab1!xyZ9', 2, $contacts], [$ok($opOk)]);
+$add('transfer.trustee', 'transfer', ['example.ru', 'Ab1!xyZ9', 1, [], true], [$ok($opOk)]);
 $add('transfer.fail-flag', 'transfer', ['example.com', 'bad', 1], [$ok($opFail)]);
 $add('transfer.balance', 'transfer', ['example.com', 'Ab1!xyZ9', 1], [$balance]);
 $add('checkTransfer.ok', 'checkTransfer', ['example.com', 'Ab1!xyZ9'], [$ok(['messageKey' => 'TransferAvailable', 'message' => 'Domain can be transferred', 'authCodeIsRequired' => true,
@@ -287,6 +293,7 @@ $add('registerWithContactInfo.default-ns', 'registerWithContactInfo', ['example.
 $add('registerWithContactInfo.tr-individual', 'registerWithContactInfo', ['example.com.tr', 1, $contacts, ['ns1.example.net', 'ns2.example.net'], true, false, $trIndividual], [$ok($opOk)]);
 $add('registerWithContactInfo.tr-commercial', 'registerWithContactInfo', ['example.com.tr', 1, $contacts, ['ns1.example.net', 'ns2.example.net'], false, true, $trCommercial], [$ok($opOk)]);
 $add('registerWithContactInfo.messy-contact', 'registerWithContactInfo', ['example.net', 1, ['Registrant' => $contactMessy, 'Administrative' => $contactMessy, 'Technical' => $contactMessy, 'Billing' => $contactMessy], ['ns1.example.net'], true, true], [$ok($opOk)]);
+$add('registerWithContactInfo.trustee', 'registerWithContactInfo', ['example.ru', 1, $contacts, ['ns1.example.net', 'ns2.example.net'], false, false, [], true], [$ok($opOk)]);
 $add('registerWithContactInfo.fail-flag', 'registerWithContactInfo', ['example.com', 1, $contacts], [$ok($opFail)]);
 $add('registerWithContactInfo.balance', 'registerWithContactInfo', ['example.com', 1, $contacts], [$balance]);
 $add('registerWithContactInfo.validation', 'registerWithContactInfo', ['example.com', 1, $contacts], [$abp(400, null, 'Validation failed. Please check the provided information.', null,
