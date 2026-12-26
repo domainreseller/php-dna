@@ -310,6 +310,8 @@ Array
 
 #### TLD List
 
+`pricing.trustee` is the trustee fee per period. It is **not** included in the other prices. When `trusteerequired` is `true` (currently `.ru` and `.su`), register with `$useTrusteeContact = true`, the last parameter of `RegisterWithContactInfo` and `Transfer`; the fee is charged on top of the domain price.
+
 ```php
 $dna->GetTldList(100);
 ```
