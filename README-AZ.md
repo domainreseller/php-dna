@@ -20,7 +20,7 @@
 
 ### Minimum Tələblər
 
-- PHP5.6 və ya daha yuxarı (Təklif olunan 8.1)
+- PHP7.4 və ya daha yuxarı (Təklif olunan 8.1)
 - PHP JSON və cURL əlavələri aktiv olmalıdır.
 
 ## 🔑 API Məlumatları — Reseller ID və API Key

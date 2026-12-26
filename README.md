@@ -20,7 +20,7 @@
 
 ### Minimum Requirements
 
-- PHP5.6 or higher (Recommended 8.1)
+- PHP7.4 or higher (Recommended 8.1)
 - PHP JSON and cURL extensions must be active.
 
 ## 🔑 API Credentials — Reseller ID & API Key

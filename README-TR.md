@@ -20,7 +20,7 @@
 
 ### Minimum Gereksinimler
 
-- PHP5.6 veya daha üstü (Önerilen 8.1)
+- PHP7.4 veya daha üstü (Önerilen 8.1)
 - PHP JSON ve cURL eklentileri aktif olmalıdır.
 
 ## 🔑 API Bilgileri — Reseller ID ve API Key
