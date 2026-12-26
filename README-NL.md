@@ -20,7 +20,7 @@
 
 ### Minimale Vereisten
 
-- PHP7.4 of hoger (Aanbevolen 8.1)
+- PHP5.6 of hoger (Aanbevolen 8.1)
 - PHP JSON- en cURL-extensies moeten actief zijn.
 
 ## 🔑 API-inloggegevens — Reseller ID en API Key

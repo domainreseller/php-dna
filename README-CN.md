@@ -20,7 +20,7 @@
 
 ### 最低要求
 
-- PHP7.4 或更高版本（推荐 8.1）
+- PHP5.6 或更高版本（推荐 8.1）
 - PHP JSON 和 cURL 扩展必须激活。
 
 ## 🔑 API 凭据 — Reseller ID 与 API Key
