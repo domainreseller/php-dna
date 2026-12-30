@@ -979,6 +979,10 @@ class DNARest
                 $old    = (float) ($item['oldBalance'] ?? 0);
                 $new    = (float) ($item['balance'] ?? 0);
                 $amount = abs((float) ($item['amount'] ?? 0));
+                // The API often leaves amount at 0; the two balances still tell it.
+                if ($amount == 0) {
+                    $amount = abs($new - $old);
+                }
 
                 $transactions[] = [
                     'Date'        => $this->formatApiDate($item['creationTime'] ?? null),

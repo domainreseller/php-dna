@@ -8,7 +8,7 @@
     "responses": [
         {
             "status": 200,
-            "body": "{\"totalCount\":2,\"items\":[{\"traceId\":\"t-1\",\"type\":2,\"status\":1,\"chargeType\":1,\"amount\":10.5,\"amountCurrency\":\"USD\",\"productType\":1,\"description\":\"example.com\",\"creationTime\":\"2026-12-28T10:11:12\",\"balance\":89.5,\"oldBalance\":100},{\"traceId\":\"t-2\",\"type\":1,\"status\":1,\"chargeType\":0,\"amount\":50,\"amountCurrency\":\"USD\",\"productType\":1,\"description\":null,\"creationTime\":null,\"balance\":100,\"oldBalance\":50}]}"
+            "body": "{\"totalCount\":3,\"items\":[{\"traceId\":\"t-1\",\"type\":2,\"status\":1,\"chargeType\":1,\"amount\":10.5,\"amountCurrency\":\"USD\",\"productType\":1,\"description\":\"example.com\",\"creationTime\":\"2026-12-28T10:11:12\",\"balance\":89.5,\"oldBalance\":100},{\"traceId\":\"t-3\",\"type\":10,\"status\":1,\"chargeType\":1,\"amount\":0,\"amountCurrency\":null,\"productType\":5,\"description\":\"Reseller Hosting\",\"creationTime\":\"2026-12-27T10:11:12\",\"balance\":4372.54,\"oldBalance\":4611.58},{\"traceId\":\"t-2\",\"type\":1,\"status\":1,\"chargeType\":0,\"amount\":50,\"amountCurrency\":\"USD\",\"productType\":1,\"description\":null,\"creationTime\":null,\"balance\":100,\"oldBalance\":50}]}"
         }
     ],
     "requests": [
@@ -44,6 +44,18 @@
                     "ProductType": 1
                 },
                 {
+                    "Date": "2026-12-27T10:11:12",
+                    "Description": "Reseller Hosting",
+                    "Amount": "-239.04",
+                    "Currency": "",
+                    "OldBalance": "4611.58",
+                    "Balance": "4372.54",
+                    "TraceId": "t-3",
+                    "Type": 10,
+                    "Status": 1,
+                    "ProductType": 5
+                },
+                {
                     "Date": "",
                     "Description": "",
                     "Amount": "50.00",
@@ -57,7 +69,7 @@
                 }
             ]
         },
-        "TotalCount": 2
+        "TotalCount": 3
     },
     "ignore": []
 }
