@@ -599,6 +599,37 @@ Array
 
 <hr style="border: 4px solid #000; border-style: dashed;">
 
+#### Balans hərəkətləri
+
+Balansınızın son hərəkətləri, ən yenisi yuxarıda: səhifədəki qeyd sayı, səhifə nömrəsi (0-dan başlayır).
+
+```php
+$dna->getTransactions(10, 0);
+```
+
+```php
+[
+    'result' => 'OK',
+    'data' => [
+        'Transactions' => [
+            [
+                'Date'        => '2026-12-28T10:11:12',
+                'Description' => 'example.com',
+                'Amount'      => '-10.50', // negative: the balance went down
+                'Currency'    => 'USD',    // can be empty
+                'OldBalance'  => '100.00',
+                'Balance'     => '89.50',
+                'TraceId'     => '',
+                'Type'        => 10,
+                'Status'      => 1,
+                'ProductType' => 5,
+            ],
+        ],
+    ],
+    'TotalCount' => 1,
+]
+```
+
 ### Testlər
 
 Kitabxana DomainNameAPI REST API üzərində işləyən PHPUnit testləri ehtiva edir.
