@@ -163,8 +163,15 @@ $add('checkAvailability.validation', 'checkAvailability', [['x'], ['com'], 1, 'c
 $add('checkAvailability.429', 'checkAvailability', [['x'], ['com'], 1, 'create'], [$tooMany]);
 $add('getList.defaults', 'getList', [], [$ok($listBody)]);
 $add('getList.paging', 'getList', [['PageSize' => 50, 'PageNumber' => 2, 'OrderColumn' => 'ExpirationDate', 'OrderDirection' => 'desc', 'DomainName' => 'exa']], [$ok(['totalCount' => 0, 'items' => []])]);
+$add('getList.sort-by-id', 'getList', [['PageSize' => 50, 'PageNumber' => 0, 'OrderColumn' => 'Id', 'OrderDirection' => 'ASC']], [$ok($listBody)]);
 $add('getList.no-items-key', 'getList', [['MaxResultCount' => 5]], [$ok(['totalCount' => 7])]);
 $add('getList.500', 'getList', [], [$internal]);
+$txBody = ['totalCount' => 2, 'items' => [
+    ['traceId' => 't-1', 'type' => 2, 'status' => 1, 'chargeType' => 1, 'amount' => 10.5, 'amountCurrency' => 'USD', 'productType' => 1, 'description' => 'example.com', 'creationTime' => '2026-12-28T10:11:12', 'balance' => 89.5, 'oldBalance' => 100],
+    ['traceId' => 't-2', 'type' => 1, 'status' => 1, 'chargeType' => 0, 'amount' => 50, 'amountCurrency' => 'USD', 'productType' => 1, 'description' => null, 'creationTime' => null, 'balance' => 100, 'oldBalance' => 50],
+]];
+$add('getTransactions.ok', 'getTransactions', [20, 1], [$ok($txBody)]);
+$add('getTransactions.500', 'getTransactions', [], [$internal]);
 $add('getTldList.ok', 'getTldList', [3], [$ok($tldBody)]);
 $add('getTldList.default-count', 'getTldList', [], [$ok(['totalCount' => 0, 'items' => []])]);
 $add('getTldList.error', 'getTldList', [5], [$internal]);

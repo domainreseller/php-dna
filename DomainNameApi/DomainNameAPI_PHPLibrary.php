@@ -134,6 +134,11 @@ class DomainNameAPI_PHPLibrary
     public function getCurrentBalance($currencyId = 'USD') { return $this->client->getCurrentBalance($currencyId); }
 
     /**
+     * @see DNARest::getTransactions()
+     */
+    public function getTransactions($count = 20, $page = 0) { return $this->client->getTransactions($count, $page); }
+
+    /**
      * @see DNARest::checkAvailability()
      */
     public function checkAvailability($domains, $extensions, $period, $command = 'create') { return $this->client->checkAvailability($domains, $extensions, $period, $command); }

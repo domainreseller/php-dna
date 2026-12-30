@@ -25,7 +25,8 @@ language's own naming convention (`get_details` in Python/Ruby/Rust,
 `GetDetails` in Go/C#, `getDetails` in Java), keep the parameter order and
 defaults of php-dna.
 
-Account: `getResellerDetails()`, `getCurrentBalance(currency='USD')`
+Account: `getResellerDetails()`, `getCurrentBalance(currency='USD')`,
+`getTransactions(count=20, page=0)`
 
 Search and lists: `checkAvailability(domains, extensions, period, command='create')`,
 `getList(extraParameters={})`, `getTldList(count=20)`

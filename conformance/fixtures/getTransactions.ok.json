@@ -1,0 +1,63 @@
+{
+    "id": "getTransactions.ok",
+    "call": "getTransactions",
+    "args": [
+        20,
+        1
+    ],
+    "responses": [
+        {
+            "status": 200,
+            "body": "{\"totalCount\":2,\"items\":[{\"traceId\":\"t-1\",\"type\":2,\"status\":1,\"chargeType\":1,\"amount\":10.5,\"amountCurrency\":\"USD\",\"productType\":1,\"description\":\"example.com\",\"creationTime\":\"2026-12-28T10:11:12\",\"balance\":89.5,\"oldBalance\":100},{\"traceId\":\"t-2\",\"type\":1,\"status\":1,\"chargeType\":0,\"amount\":50,\"amountCurrency\":\"USD\",\"productType\":1,\"description\":null,\"creationTime\":null,\"balance\":100,\"oldBalance\":50}]}"
+        }
+    ],
+    "requests": [
+        {
+            "method": "GET",
+            "path": "deposit/transactions",
+            "query": {
+                "MaxResultCount": "20",
+                "SkipCount": "20",
+                "Sorting": "creationTime DESC"
+            },
+            "body": null,
+            "headers": {
+                "X-API-KEY": "conformance-api-key",
+                "__reseller": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    ],
+    "output": {
+        "result": "OK",
+        "data": {
+            "Transactions": [
+                {
+                    "Date": "2026-12-28T10:11:12",
+                    "Description": "example.com",
+                    "Amount": "-10.50",
+                    "Currency": "USD",
+                    "OldBalance": "100.00",
+                    "Balance": "89.50",
+                    "TraceId": "t-1",
+                    "Type": 2,
+                    "Status": 1,
+                    "ProductType": 1
+                },
+                {
+                    "Date": "",
+                    "Description": "",
+                    "Amount": "50.00",
+                    "Currency": "USD",
+                    "OldBalance": "50.00",
+                    "Balance": "100.00",
+                    "TraceId": "t-2",
+                    "Type": 1,
+                    "Status": 1,
+                    "ProductType": 1
+                }
+            ]
+        },
+        "TotalCount": 2
+    },
+    "ignore": []
+}
