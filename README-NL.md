@@ -599,6 +599,37 @@ Array
 
 <hr style="border: 4px solid #000; border-style: dashed;">
 
+#### Saldomutaties
+
+De laatste mutaties van uw saldo, nieuwste eerst: aantal per pagina, paginanummer (begint bij 0).
+
+```php
+$dna->getTransactions(10, 0);
+```
+
+```php
+[
+    'result' => 'OK',
+    'data' => [
+        'Transactions' => [
+            [
+                'Date'        => '2026-12-28T10:11:12',
+                'Description' => 'example.com',
+                'Amount'      => '-10.50', // negative: the balance went down
+                'Currency'    => 'USD',    // can be empty
+                'OldBalance'  => '100.00',
+                'Balance'     => '89.50',
+                'TraceId'     => '',
+                'Type'        => 10,
+                'Status'      => 1,
+                'ProductType' => 5,
+            ],
+        ],
+    ],
+    'TotalCount' => 1,
+]
+```
+
 ### Tests
 
 De bibliotheek bevat PHPUnit-tests die tegen de DomainNameAPI REST API draaien.

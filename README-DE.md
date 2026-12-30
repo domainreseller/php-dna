@@ -245,7 +245,7 @@ Array
 #### Domain-Namen-Liste
 
 ```php
-$dna->GetList(['OrderColumn'=>'Id', 'OrderDirection'=>'ASC', 'PageNumber'=>0,'PageSize'=>1000]);
+$dna->GetList(['PageNumber'=>0,'PageSize'=>1000]);
 ```
 <details>
 <summary>Domain-Namen-Liste Örnek Çıktı</summary>
@@ -919,7 +919,36 @@ Array
 
 <hr style="border: 4px solid #000; border-style: dashed;">
 
+#### Kontobewegungen
 
+Die letzten Bewegungen Ihres Guthabens, neueste zuerst: Einträge pro Seite, Seitennummer (beginnt bei 0).
+
+```php
+$dna->getTransactions(10, 0);
+```
+
+```php
+[
+    'result' => 'OK',
+    'data' => [
+        'Transactions' => [
+            [
+                'Date'        => '2026-12-28T10:11:12',
+                'Description' => 'example.com',
+                'Amount'      => '-10.50', // negative: the balance went down
+                'Currency'    => 'USD',    // can be empty
+                'OldBalance'  => '100.00',
+                'Balance'     => '89.50',
+                'TraceId'     => '',
+                'Type'        => 10,
+                'Status'      => 1,
+                'ProductType' => 5,
+            ],
+        ],
+    ],
+    'TotalCount' => 1,
+]
+```
 
 ### Tests
 
