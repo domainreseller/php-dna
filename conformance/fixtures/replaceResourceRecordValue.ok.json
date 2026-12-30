@@ -38,10 +38,11 @@
             }
         },
         {
-            "method": "POST",
+            "method": "PUT",
             "path": "domains/zones",
             "query": {
-                "domainName": "example.com"
+                "domainName": "example.com",
+                "recordName": "example.com."
             },
             "body": {
                 "zoneStruct": {

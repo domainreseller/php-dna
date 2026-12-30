@@ -36,12 +36,12 @@ Domain: `getDetails(domain)`, `syncFromRegistry(domain)`, `getContacts(domain)`,
 `enableTheftProtectionLock(domain)`, `disableTheftProtectionLock(domain)`,
 `modifyPrivacyProtectionStatus(domain, status, reason='Owner request')`,
 `renew(domain, period)`,
-`registerWithContactInfo(domain, period, contacts, nameServers=[], eppLock=true, privacyLock=false, additionalAttributes={})`
+`registerWithContactInfo(domain, period, contacts, nameServers=[], eppLock=true, privacyLock=false, additionalAttributes={}, useTrusteeContact=false)`
 
 Child nameservers: `addChildNameServer(domain, nameServer, ip)`,
 `deleteChildNameServer(domain, nameServer)`, `modifyChildNameServer(domain, nameServer, ip)`
 
-Transfers: `transfer(domain, eppCode, period, contacts={})`, `checkTransfer(domain, authCode)`
+Transfers: `transfer(domain, eppCode, period, contacts={}, useTrusteeContact=false)`, `checkTransfer(domain, authCode)`
 (the cancel/approve/reject transfer endpoints were retired by the gateway and are not part of the API)
 
 DNS zone: `getResourceRecords(domain)`,

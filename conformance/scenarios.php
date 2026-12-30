@@ -20,6 +20,8 @@ $abp   = fn ($status, $code, $message, $details = null, $validation = null) => [
 
 $notFound   = $abp(404, 'Dna.DomainService:Domain:10007', 'The domain name you requested could not be found. Please check and try again.', 'The domain could not be found. Please check and try again.');
 $internal   = $abp(500, 'Dna.DomainService:General:10001', 'An internal error has occurred. Please contact the system administrator.');
+$zoneMissing   = $abp(403, 'ZoneClient:10006', 'DNS zone not found.');
+$recordMissing = $abp(403, 'ZoneClient:10007', 'Record not found.');
 $validation = $abp(400, null, 'Validation failed. Please check the provided information.',
     'The following errors were detected during validation.',
     [['message' => "The DomainName field is required.", 'members' => ['$.domainName']]]);
@@ -94,6 +96,11 @@ $tldBody = ['totalCount' => 698, 'items' => [
     $tld('aero', [[1, 44.99], [2, 94.91], [3, 144.83]], [[1, 49.92], [2, 99.84]], [[1, 44.99]]),
     $tld('com.tr', [[2, 30], [1, 15.5, 'TRY']], [[1, 15.5, 'TRY']], [[0, 0]], ['constraints' => ['maxLenght' => 50, 'minLength' => 2], 'status' => 'Passive']),
     ['name' => 'xyz', 'prices' => []],
+    ['name' => 'ru', 'minRegistrationPeriod' => 1, 'maxRegistrationPeriod' => 1, 'isSupportTrustee' => true, 'isTrusteeRequired' => true,
+     'prices' => [['priceGroup' => 'Reseller', 'register' => [['period' => 1, 'price' => 39.9, 'currency' => 'USD']],
+                   'trustee' => [['period' => 1, 'price' => 49.99, 'currency' => 'USD']]]]],
+    ['name' => 'fr', 'isSupportTrustee' => true, 'isTrusteeRequired' => false,
+     'prices' => [['priceGroup' => 'Reseller', 'register' => [['period' => 1, 'price' => 9.9, 'currency' => 'USD']], 'trustee' => []]]],
 ]];
 
 $bulkBody = ['operationMessage' => 'Command completed successfully', 'code' => '1000', 'reason' => null, 'success' => true, 'infos' => [
@@ -231,15 +238,20 @@ $add('deleteResourceRecord.no-apply', 'deleteResourceRecord', ['example.com', 'e
 $add('deleteResourceRecord.error', 'deleteResourceRecord', ['example.com', 'www', '192.0.2.5', 'A'], [$internal]);
 $add('applyResourceRecords.ok', 'applyResourceRecords', ['example.com'], [$ok('')]);
 $add('applyResourceRecords.error', 'applyResourceRecords', ['example.com'], [$tooMany]);
-$add('setResourceRecordSet.ok', 'setResourceRecordSet', ['example.com', '@', 'MX', ['10 mx1.example.com', '20 mx2.example.com'], 3600, true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
-$add('setResourceRecordSet.new', 'setResourceRecordSet', ['example.com', 'api', 'A', ['192.0.2.7'], 120, true], [$ok($zones), $ok(''), $ok('')]);
+$add('setResourceRecordSet.ok', 'setResourceRecordSet', ['example.com', '@', 'MX', ['10 mx1.example.com', '20 mx2.example.com'], 3600, true], [$ok(''), $ok('')]);
+$add('setResourceRecordSet.new', 'setResourceRecordSet', ['example.com', 'api', 'A', ['192.0.2.7'], 120, true], [$recordMissing, $ok(''), $ok('')], 'PUT finds no set to replace, so POST creates it');
+$add('setResourceRecordSet.new-zone', 'setResourceRecordSet', ['example.com', '', 'A', ['192.0.2.7'], 3600, false], [$zoneMissing, $ok('')], 'PUT finds no zone, so POST creates it');
+$add('setResourceRecordSet.error', 'setResourceRecordSet', ['example.com', 'api', 'A', ['192.0.2.7']], [$internal], 'any other PUT error is returned, without a POST');
+$add('setResourceRecordSet.clear', 'setResourceRecordSet', ['example.com', '@', 'MX', [], 3600, false], [$ok($zones), $ok(''), $ok('')], 'an empty list removes every value');
 $add('setResourceRecordSet.unsupported', 'setResourceRecordSet', ['example.com', 'api', 'NS', ['ns1.example.net']], []);
-$add('deleteResourceRecordSet.ok', 'deleteResourceRecordSet', ['example.com', '@', 'MX', true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
+$add('deleteResourceRecordSet.ok', 'deleteResourceRecordSet', ['example.com', '@', 'MX', true], [$ok($zones), $ok(''), $ok(''), $ok('')], 'DELETE removes one value, so there is one call per value');
+$add('deleteResourceRecordSet.already-gone', 'deleteResourceRecordSet', ['example.com', '@', 'MX', false], [$ok($zones), $recordMissing, $ok('')], 'a value that is already gone does not stop the rest');
+$add('deleteResourceRecordSet.error', 'deleteResourceRecordSet', ['example.com', '@', 'MX', true], [$ok($zones), $ok(''), $internal]);
 $add('deleteResourceRecordSet.missing', 'deleteResourceRecordSet', ['example.com', 'nothing', 'A', true], [$ok($zones), $ok('')]);
-$add('deleteResourceRecordSet.known-value', 'deleteResourceRecordSet', ['example.com', 'gone', 'A', false, '192.0.2.99'], [$ok([]), $ok('')]);
+$add('deleteResourceRecordSet.known-value', 'deleteResourceRecordSet', ['example.com', '@', 'MX', false, '10 mx1.example.com.'], [$ok($zones), $ok(''), $ok('')], 'knownValue does not limit the delete to that value');
 $add('addResourceRecordValue.ok', 'addResourceRecordValue', ['example.com', '@', 'MX', '30 mx3.example.com', null, true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
 $add('addResourceRecordValue.duplicate', 'addResourceRecordValue', ['example.com', '@', 'MX', '10 MX1.example.com.', null, true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
-$add('addResourceRecordValue.new-set', 'addResourceRecordValue', ['example.com', 'new', 'A', '192.0.2.8', 300, false], [$ok($zones), $ok('')]);
+$add('addResourceRecordValue.new-set', 'addResourceRecordValue', ['example.com', 'new', 'A', '192.0.2.8', 300, false], [$ok($zones), $recordMissing, $ok('')]);
 $add('removeResourceRecordValue.ok', 'removeResourceRecordValue', ['example.com', '@', 'MX', '20 mx2.example.com.', true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
 $add('removeResourceRecordValue.last', 'removeResourceRecordValue', ['example.com', 'www', 'CNAME', 'example.com.', true], [$ok($zones), $ok(''), $ok(''), $ok('')]);
 $add('removeResourceRecordValue.absent', 'removeResourceRecordValue', ['example.com', '@', 'A', '198.51.100.1', true], [$ok($zones), $ok(''), $ok('')]);
@@ -269,6 +281,7 @@ $add('saveContacts.validation', 'saveContacts', ['example.com', $contacts], [$ab
 // ---- transfers -----------------------------------------------------------------
 $add('transfer.ok', 'transfer', ['example.com', 'Ab1!xyZ9', 1], [$ok($opOk)]);
 $add('transfer.with-contacts', 'transfer', ['example.com', 'Ab1!xyZ9', 2, $contacts], [$ok($opOk)]);
+$add('transfer.trustee', 'transfer', ['example.ru', 'Ab1!xyZ9', 1, [], true], [$ok($opOk)]);
 $add('transfer.fail-flag', 'transfer', ['example.com', 'bad', 1], [$ok($opFail)]);
 $add('transfer.balance', 'transfer', ['example.com', 'Ab1!xyZ9', 1], [$balance]);
 $add('checkTransfer.ok', 'checkTransfer', ['example.com', 'Ab1!xyZ9'], [$ok(['messageKey' => 'TransferAvailable', 'message' => 'Domain can be transferred', 'authCodeIsRequired' => true,
@@ -288,6 +301,7 @@ $add('registerWithContactInfo.default-ns', 'registerWithContactInfo', ['example.
 $add('registerWithContactInfo.tr-individual', 'registerWithContactInfo', ['example.com.tr', 1, $contacts, ['ns1.example.net', 'ns2.example.net'], true, false, $trIndividual], [$ok($opOk)]);
 $add('registerWithContactInfo.tr-commercial', 'registerWithContactInfo', ['example.com.tr', 1, $contacts, ['ns1.example.net', 'ns2.example.net'], false, true, $trCommercial], [$ok($opOk)]);
 $add('registerWithContactInfo.messy-contact', 'registerWithContactInfo', ['example.net', 1, ['Registrant' => $contactMessy, 'Administrative' => $contactMessy, 'Technical' => $contactMessy, 'Billing' => $contactMessy], ['ns1.example.net'], true, true], [$ok($opOk)]);
+$add('registerWithContactInfo.trustee', 'registerWithContactInfo', ['example.ru', 1, $contacts, ['ns1.example.net', 'ns2.example.net'], false, false, [], true], [$ok($opOk)]);
 $add('registerWithContactInfo.fail-flag', 'registerWithContactInfo', ['example.com', 1, $contacts], [$ok($opFail)]);
 $add('registerWithContactInfo.balance', 'registerWithContactInfo', ['example.com', 1, $contacts], [$balance]);
 $add('registerWithContactInfo.validation', 'registerWithContactInfo', ['example.com', 1, $contacts], [$abp(400, null, 'Validation failed. Please check the provided information.', null,
